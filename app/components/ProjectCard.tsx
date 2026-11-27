@@ -1,17 +1,23 @@
 import Image from "next/image"
 import type { Project } from "@/lib/projects";
 import Link from "next/link";
+import type { CSSProperties } from "react";
 
 type ProjectCardProps = {
   project: Project;
+  index: number;
 };
 
-export default function ProjectCard({ project }: ProjectCardProps) {
+export default function ProjectCard({ project, index }: ProjectCardProps) {
   const isVideo = project.image.endsWith(".mp4") || project.image.endsWith(".mov");
 
 
 return (
-    <Link className="card" href={`/projects/${project.slug}`}>
+    <Link
+      className="card blur-in blur-in--soft"
+      href={`/projects/${project.slug}`}
+      style={{ "--blur-in-card-stagger": `${index * 70}ms` } as CSSProperties}
+    >
       <div className="cardImage">
         {isVideo ? (
           <video

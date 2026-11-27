@@ -61,6 +61,8 @@ export default function AboutMe() {
             <PortraitTooltip messages={tooltips}>
                 <img
                     className="about-portrait"
+                    width={4033}
+                    height={4853}
                     src="/img/cm.png"
                     alt="Portrait illustration"
                 />
@@ -68,8 +70,8 @@ export default function AboutMe() {
 
             <section className="about-copy">
                 <div className="about-intro">
-                    <h1 className="heading-serif">Hi there!</h1>
-                    <p className="body-l body-l--narrow">
+                    <h1 className="heading-serif blur-in blur-in--title">Hi there!</h1>
+                    <p className="body-l body-l--narrow blur-in blur-in--intro">
                         My name is Carl, I am a product & interaction designer who does graphics and a touch of coding.
                         <br /><br />
                         I built this thing myself, have a look{" "}
