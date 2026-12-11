@@ -23,7 +23,6 @@ const projects: Project[] = [
     tagline: "Reimagining navigation on a paper tablet",
     image: "/img/remarkable/rm-card.mp4",
     poster: "/img/remarkable/rm-card-poster.jpg",
-    // image: "/img/rmgif.gif",
     // image: "/img/remarkable.jpeg",
     slug: "remarkable",
     link: "/projects/remarkable",
