@@ -4,6 +4,8 @@ export type Project = {
   title: string
   tagline: string
   image: string
+  /** Still frame shown while a video card loads (or if autoplay is blocked) */
+  poster?: string
   slug: string
   link?: string
   featured?: boolean
@@ -19,7 +21,9 @@ const projects: Project[] = [
     {
     title: "UI Concept for reMarkable",
     tagline: "Reimagining navigation on a paper tablet",
-    image: "/img/rmgif.gif",
+    image: "/img/remarkable/rm-card.mp4",
+    poster: "/img/remarkable/rm-card-poster.jpg",
+    // image: "/img/rmgif.gif",
     // image: "/img/remarkable.jpeg",
     slug: "remarkable",
     link: "/projects/remarkable",
@@ -72,7 +76,8 @@ const projects: Project[] = [
   {
     title: "Magasinet Kote",
     tagline: "Editorial design for urbanism and landscape",
-    image: "/img/kote/kote14/kote14-card.mp4",
+    image: "/img/kote/kote14/kote14-card-960.mp4",
+    poster: "/img/kote/kote14/kote14-card-poster.jpg",
     slug: "kote",
     link: "/projects/kote",
     featured: true
