@@ -21,8 +21,7 @@ const projects: Project[] = [
     {
     title: "UI Concept for reMarkable",
     tagline: "Reimagining navigation on a paper tablet",
-    image: "/img/remarkable/rm-card.mp4",
-    poster: "/img/remarkable/rm-card-poster.jpg",
+    image: "/img/remarkable/rm-card.webp",
     // image: "/img/remarkable.jpeg",
     slug: "remarkable",
     link: "/projects/remarkable",
