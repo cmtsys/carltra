@@ -314,6 +314,7 @@ body:has(.archive-sphere-track) .page > header { position: relative; z-index: 5;
 /* Fun stuff scrolls within the page frame, keeping the site navigation in view. */
 body:has(.archive-fun-stuff-track) { overflow: hidden; }
 body:has(.archive-fun-stuff-track) .page {
+  position: relative;
   height: 100dvh;
   min-height: 0;
   box-sizing: border-box;
@@ -321,7 +322,22 @@ body:has(.archive-fun-stuff-track) .page {
 }
 body:has(.archive-fun-stuff-track) .main { position: relative; min-height: 0; }
 body:has(.archive-fun-stuff-track) .page > header { position: relative; z-index: 5; flex-shrink: 0; }
-body:has(.archive-fun-stuff-track) .page > footer { display: flex; position: relative; z-index: 5; }
+/* The stream fills the window. Over its last stretch the footer scrolls in from
+   below; --stream-remaining is the scroll distance left, set in Archive.tsx. */
+body:has(.archive-fun-stuff-track) .page > footer {
+  display: flex;
+  position: absolute;
+  inset: auto var(--space-l) 0;
+  z-index: 5;
+  transform: translateY(min(var(--stream-remaining, 100%), 100%));
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 200ms ease-out, visibility 200ms; /* only when a project opens */
+}
+body:has(.archive-fun-stuff-end) .page > footer { opacity: 1; visibility: visible; transition: none; }
+@media (prefers-reduced-motion: reduce) {
+  body:has(.archive-fun-stuff-track) .page > footer { transition: none; }
+}
 body:has(.archive-fun-stuff-track) .archive-intro {
   position: absolute;
   inset: 0 0 auto;
@@ -431,7 +447,7 @@ body:has(.archive-fun-stuff-track) .archive-intro {
 
 .archive-fun-stuff-end {
   position: absolute;
-  inset: auto 20px 32px;
+  inset: auto 20px 88px; /* clears the footer */
   z-index: 2;
   text-align: center;
 }

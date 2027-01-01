@@ -18,15 +18,27 @@ export function Clock() {
 
 
 export function Day() {
+    const [day, setDay] = useState("\u00A0");
 
-    const day = new Date().toLocaleDateString("en-GB", { weekday: "long" })
+    useEffect(() => {
+        const update = () => setDay(new Date().toLocaleDateString("en-GB", { weekday: "long" }));
+        update(); // set on mount
+        const interval = setInterval(update, 60_000); // keeps it right past midnight
+        return () => clearInterval(interval);
+    }, []);
 
     return <span>{day}</span>;
 }
 
 export function CurrentDate() {
+    const [date, setDate] = useState("");
 
-    const date = new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })
+    useEffect(() => {
+        const update = () => setDate(new Date().toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }));
+        update();
+        const interval = setInterval(update, 60_000);
+        return () => clearInterval(interval);
+    }, []);
 
     return <span>{date}</span>;
 }

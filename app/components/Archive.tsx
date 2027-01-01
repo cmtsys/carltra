@@ -231,6 +231,9 @@ export default function Archive({ mode = "sphere" }: { mode?: "sphere" | "fun-st
     const update = () => {
       const distance = track.scrollTop;
       stream.set(distance);
+      // The footer sits outside this component; its position follows the scroll in CSS.
+      track.closest<HTMLElement>(".page")?.style.setProperty("--stream-remaining",
+        `${Math.max(0, track.scrollHeight - track.clientHeight - distance)}px`);
       setStreamIndex(Math.round(distance / streamStep));
       setAtStreamEnd(distance >= streamEnd - 80);
       scrollTitle.current = distance > 40 && distance < streamEnd - 80

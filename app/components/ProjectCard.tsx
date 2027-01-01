@@ -16,6 +16,7 @@ return (
         {isVideo ? (
           <video
             src={project.image}
+            poster={project.poster}
             autoPlay
             loop
             muted
